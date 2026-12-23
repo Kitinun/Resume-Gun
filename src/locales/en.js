@@ -65,6 +65,10 @@ export const en = {
     title: "Selected work",
     internal: "Internal system",
     descriptions: {
+      nmcHr:
+        "HR system for Nakhonratchasima College: live attendance reports from the fingerprint scanners for executives, staff records and role-based access. Built with Next.js 16, React 19 and TypeScript, shipped with Docker and automatic rollback.",
+      ifit:
+        "Back office for Suranaree University of Technology's staff running challenge: review run submissions, leaderboards across nine categories, runner and body-metric records, with SUT ONE sign-in. React 19 and Fastify.",
       coin: "Class of Innovator — a learning platform built for FutureSkill.",
       growth: "Growth Academy — a learning platform built for FutureSkill.",
       unireg: "University registration system for Suranaree University of Technology.",

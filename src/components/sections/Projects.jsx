@@ -63,6 +63,8 @@ const Projects = () => {
   const d = t.projects.descriptions;
 
   const projects = [
+    { title: "NMC HR Information System", description: d.nmcHr, image: "/image/project/nmc.webp", link: "https://hr.nmc.ac.th/" },
+    { title: "iFit SUT — SUT Run Together", description: d.ifit, image: "/image/company/sut.webp", wide: true, link: "https://ifit.sut.ac.th/" },
     { title: "COIN — Class of Innovator", description: d.coin, image: "/image/project/coin.webp", link: "https://coin.futureskill.co/" },
     { title: "Growth Academy", description: d.growth, image: "/image/project/grow.webp", link: "https://growth.futureskill.co/" },
     { title: "SUT Unireg", description: d.unireg, image: "/image/company/sut.webp", wide: true, link: "https://unireg.sut.ac.th/th" },
