@@ -1,189 +1,168 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Download, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useLanguage } from "../../contexts/LanguageContext";
-import { X, Download, Command } from "lucide-react";
-import { m as motion } from "framer-motion";
+
+const RESUME_PDF = "/image/resume/Kitinun Khonson.pdf";
+
+const navItems = [
+  { key: "about", href: "#about" },
+  { key: "experiences", href: "#experiences" },
+  { key: "projects", href: "#projects" },
+  { key: "hobbies", href: "#hobbies" },
+  { key: "contact", href: "#contact" },
+];
+
+const openCommandPalette = () =>
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }));
 
 const Navbar = ({ isDark, toggleTheme }) => {
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const [showResumeModal, setShowResumeModal] = useState(false);
   const { language, toggleLanguage, t } = useLanguage();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
-  // Listen for custom event to open resume modal (e.g. from CommandPalette)
   useEffect(() => {
-    const handleOpenModal = () => setShowResumeModal(true);
-    document.addEventListener("open-resume-modal", handleOpenModal);
-    return () => document.removeEventListener("open-resume-modal", handleOpenModal);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const navItems = [
-    { key: "about", href: "#about" },
-    { key: "experiences", href: "#experiences" },
-    { key: "projects", href: "#projects" },
-    { key: "resume", isResumeModal: true },
-    { key: "contact", href: "#contact" }
-  ];
+
+  // Opened from the hero, the command palette and the menu.
+  useEffect(() => {
+    const open = () => setResumeOpen(true);
+    document.addEventListener("open-resume-modal", open);
+    return () => document.removeEventListener("open-resume-modal", open);
+  }, []);
+
+  useEffect(() => {
+    if (!resumeOpen) return;
+    const onKey = (e) => e.key === "Escape" && setResumeOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [resumeOpen]);
+
+  const iconButton =
+    "inline-flex h-9 items-center justify-center rounded-full px-3 text-xs font-medium text-muted transition-colors hover:bg-subtle hover:text-fg";
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-gray-100 dark:border-zinc-900">
-        <div className="container mx-auto px-4 max-w-screen-xl py-4">
-          <div className="flex flex-row items-center justify-between">
-        <h1 className="font-bold font-mono cursor-pointer text-2xl text-blue-600 dark:text-blue-400">&lt;Kitinun /&gt;</h1>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+          menuOpen
+            ? "border-b border-line bg-canvas"
+            : scrolled
+            ? "border-b border-line bg-canvas/80 backdrop-blur-xl"
+            : "border-b border-transparent"
+        }`}
+      >
+        <nav className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-6">
+          <a href="#" className="text-sm font-semibold tracking-tight" aria-label="Back to top">
+            Kitinun Khonson
+          </a>
 
-        {/* Desktop Menu */}
-        <div className="hidden tablet:flex items-center gap-2" onMouseLeave={() => setHoveredIndex(null)}>
-          {navItems.map((item, index) => (
-            <div key={item.key} className="relative" onMouseEnter={() => setHoveredIndex(index)}>
-              {hoveredIndex === index && (
-                <motion.div
-                  layoutId="nav-pill"
-                  className="absolute inset-0 bg-slate-100 dark:bg-zinc-800 rounded-lg -z-10"
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                />
-              )}
-              <a
-                href={item.href || "#"}
-                onClick={(e) => {
-                  if (item.isResumeModal) {
-                    e.preventDefault();
-                    setShowResumeModal(true);
-                  }
-                }}
-                className="text-sm tablet:text-base px-3 py-2 m-1 rounded-lg flex items-center transition-colors ease-out duration-200 hover:text-blue-600 dark:hover:text-blue-400 active:scale-95 cursor-pointer z-10"
-              >
-                {t.nav[item.key]}
-              </a>
-            </div>
-          ))}
-          <div className="flex items-center gap-1 ml-4 border-l border-gray-200 dark:border-zinc-800 pl-4">
-            <button
-              onClick={() => {
-                document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
-              }}
-              className="flex items-center gap-1 text-xs font-semibold px-2 py-1.5 rounded-md text-gray-500 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors border border-transparent hover:border-gray-200 dark:hover:border-zinc-700"
-              title="Command Palette"
-            >
-              <Command className="w-3 h-3" />
-              <span>K</span>
-            </button>
-            <button
-              onClick={toggleLanguage}
-              aria-label="Toggle language"
-              className="font-bold text-sm px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors ml-1"
-            >
-              {language === 'en' ? 'EN' : 'TH'}
-            </button>
-            <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
-            <div 
-              className="hidden sm:flex items-center ml-2 px-2 py-0.5 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-[10px] font-mono font-bold rounded-full border border-blue-200 dark:border-blue-800/50 cursor-help transition-all hover:scale-105"
-              title={`Build: ${typeof __BUILD_DATE__ !== 'undefined' ? new Date(__BUILD_DATE__).toLocaleString() : 'Dev'}`}
-            >
-              v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'}
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <div className="tablet:hidden flex items-center gap-2">
-          <div className="flex items-center mr-1 px-2 py-0.5 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-[10px] font-mono font-bold rounded-full border border-blue-200 dark:border-blue-800/50">
-            v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'}
-          </div>
-          <button
-            onClick={toggleLanguage}
-            aria-label="Toggle language"
-            className="font-bold text-sm px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
-          >
-            {language === 'en' ? 'EN' : 'TH'}
-          </button>
-          <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-            className="p-2 text-gray-600 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
-              ></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Dropdown */}
-      {isOpen && (
-        <div className="tablet:hidden pt-4 pb-2">
-          <div className="flex flex-col space-y-2">
+          <div className="hidden items-center gap-1 laptop:flex">
             {navItems.map((item) => (
               <a
                 key={item.key}
-                href={item.href || "#"}
-                onClick={(e) => {
-                  if (item.isResumeModal) {
-                    e.preventDefault();
-                    setShowResumeModal(true);
-                  }
-                  setIsOpen(false);
-                }}
-                className="px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                href={item.href}
+                className="rounded-full px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
               >
                 {t.nav[item.key]}
               </a>
             ))}
           </div>
-        </div>
-      )}
-        </div>
-      </nav>
 
-      {/* Resume Modal */}
-      {showResumeModal && (
-        <div 
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-all duration-300"
-          onClick={() => setShowResumeModal(false)}
+          <div className="flex items-center gap-1">
+            <button onClick={openCommandPalette} className={`${iconButton} hidden gap-1 font-mono tablet:inline-flex`} title="Command menu">
+              <kbd className="font-mono">⌘K</kbd>
+            </button>
+            <button onClick={toggleLanguage} aria-label="Toggle language" className={`${iconButton} font-mono`}>
+              {language === "en" ? "TH" : "EN"}
+            </button>
+            <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
+            <button
+              onClick={() => setResumeOpen(true)}
+              className="ml-2 hidden h-9 items-center rounded-full bg-fg px-4 text-sm font-medium text-canvas transition-opacity hover:opacity-85 tablet:inline-flex"
+            >
+              {t.nav.resume}
+            </button>
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? t.nav.close : t.nav.menu}
+              className={`${iconButton} laptop:hidden`}
+            >
+              {menuOpen ? t.nav.close : t.nav.menu}
+            </button>
+          </div>
+        </nav>
+
+        {menuOpen && (
+          <div className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-canvas laptop:hidden">
+            <div className="mx-auto flex max-w-[1120px] flex-col px-6 py-4">
+              {navItems.map((item) => (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-line py-4 text-2xl font-medium tracking-tight last:border-0"
+                >
+                  {t.nav[item.key]}
+                </a>
+              ))}
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  setResumeOpen(true);
+                }}
+                className="mt-4 h-12 rounded-full bg-fg text-sm font-medium text-canvas"
+              >
+                {t.nav.resume}
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {resumeOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.nav.resume}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onClick={() => setResumeOpen(false)}
         >
-          <div 
-            className="relative w-full max-w-5xl h-[90vh] bg-zinc-100 dark:bg-zinc-900 rounded-2xl overflow-hidden shadow-2xl flex flex-col animate-zoom-in"
+          <div
+            className="flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-950/50 backdrop-blur-md">
-              <h2 className="text-xl font-bold">{t.nav.resume}</h2>
+            <div className="flex items-center justify-between border-b border-line px-5 py-3">
+              <span className="text-sm font-medium">{t.nav.resume}</span>
               <div className="flex items-center gap-2">
-                <a 
-                  href="/image/resume/Kitinun Khonson.pdf" 
+                <a
+                  href={RESUME_PDF}
                   download="Kitinun_Khonson_Resume.pdf"
-                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-fg px-4 text-sm font-medium text-canvas transition-opacity hover:opacity-85"
                 >
-                  <Download className="w-4 h-4" />
+                  <Download className="h-4 w-4" strokeWidth={1.75} />
                   {t.hero.downloadResume}
                 </a>
-                <button 
-                  onClick={() => setShowResumeModal(false)} 
-                  className="p-2 hover:bg-gray-200 dark:hover:bg-zinc-800 rounded-full transition-colors"
+                <button
+                  onClick={() => setResumeOpen(false)}
+                  aria-label={t.nav.close}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-fg"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
-
-            {/* PDF Viewer */}
-            <div className="flex-1 w-full relative bg-zinc-200 dark:bg-zinc-800">
-              <iframe 
-                src="/image/resume/Kitinun Khonson.pdf#toolbar=0" 
-                className="w-full h-full"
-                title="Resume Preview"
-              />
-            </div>
+            <iframe src={`${RESUME_PDF}#toolbar=0`} className="h-full w-full flex-1 bg-subtle" title="Resume preview" />
           </div>
         </div>
       )}

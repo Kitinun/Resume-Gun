@@ -1,97 +1,115 @@
 export const en = {
-  // Navbar
   nav: {
-    about: 'About',
-    experiences: 'Experiences',
-    projects: 'Projects',
-    resume: 'Resume',
-    contact: 'Contact'
+    about: "About",
+    experiences: "Experience",
+    projects: "Work",
+    hobbies: "Life",
+    resume: "Resume",
+    contact: "Contact",
+    menu: "Menu",
+    close: "Close",
   },
-  
-  // Hero
+
   hero: {
-    greeting: 'Hello 👋',
-    namePrefix: "I'm",
-    name: 'Kitinun Khonson - GUN',
-    role: 'Full Stack Developer',
-    location: 'based in Thailand, Korat.',
-    available: 'Available for hire',
-    downloadResume: 'Download Resume'
+    status: "Available for new opportunities",
+    location: "Korat, Thailand",
+    name: "Kitinun Khonson",
+    nickname: "Gun",
+    role: "Full Stack Developer",
+    tagline:
+      "Full Stack Developer building fast, refined web products — from the interface down to the infrastructure.",
+    viewResume: "View resume",
+    contact: "Get in touch",
+    downloadResume: "Download",
+    stats: {
+      years: "Years building for the web",
+      projects: "Production projects",
+      tech: "Technologies in daily use",
+      current: "Currently at",
+    },
   },
 
-  // About
   about: {
-    title: 'About.',
-    description: "Hello, I'm a passionate Full Stack Developer with expertise in building modern web applications from end to end. My journey in web development started 5 years ago, evolving from crafting beautiful front-end experiences to architecting robust backend systems. I specialize in React, Node.js, and modern TypeScript, along with tools like Docker and CI/CD, with a strong focus on writing clean, maintainable code."
+    title: "About",
+    description:
+      "I'm a Full Stack Developer who cares about the details that make software feel effortless. My journey started five years ago crafting front-end experiences, and grew into architecting the backend systems behind them. Today I work mostly with React, Next.js, Node.js and TypeScript, ship with Docker and CI/CD, and hold a simple standard: clean, maintainable code that the next person is glad to inherit.",
+    skills: "Toolkit",
   },
 
-  // Experience
   experience: {
-    title: 'Experience.',
-    educationTitle: 'Education.',
+    title: "Experience",
+    educationTitle: "Education",
+    total: "Total",
+    present: "Present",
     roles: {
-      'MIS_SUT': 'Full Stack Developer',
-      'DHR_SUT': 'Full Stack Developer',
-      'FutureSkill': 'Front-End Developer',
-      'ApplicationDD': 'Front-End Developer',
-      'MEMSG': 'Mobile Developer (React Native)',
-      'Uni': "Bachelor's degree Information Technology",
-      'HighSchool': 'Primary and High School'
+      MIS_SUT: "Full Stack Developer",
+      DHR_SUT: "Full Stack Developer",
+      FutureSkill: "Front-End Developer",
+      ApplicationDD: "Front-End Developer",
+      MEMSG: "Mobile Developer (React Native)",
+      Uni: "B.Sc. Information Technology",
+      HighSchool: "Primary and High School",
     },
     companies: {
-      'MIS_SUT': 'Management Information System Development Unit (MIS)',
-      'DHR_SUT': 'Division of Human Resource (DHR)',
-      'FutureSkill': 'like me co. ltd (FutureSkill)',
-      'ApplicationDD': 'ApplicationDD',
-      'MEMSG': 'ME.MSG',
-      'Uni': 'Khon Kaen University',
-      'HighSchool': 'Marie Vithaya School'
-    }
+      MIS_SUT: "Management Information System Development Unit (MIS), SUT",
+      DHR_SUT: "Division of Human Resource (DHR), SUT",
+      FutureSkill: "Like Me Co., Ltd. (FutureSkill)",
+      ApplicationDD: "ApplicationDD",
+      MEMSG: "ME.MSG",
+      Uni: "Khon Kaen University",
+      HighSchool: "Marie Vithaya School",
+    },
   },
 
-  // Projects
   projects: {
-    title: 'Past Projects.',
+    title: "Selected work",
+    internal: "Internal system",
     descriptions: {
-      'coin': 'Class of Innovator platform by FutureSkill.',
-      'growth': 'Growth Academy platform by FutureSkill.',
-      'unireg': 'University registration system for SUT.',
-      'operational': 'Operational management system for SUT.',
-      'internal': 'Internal information service system for SUT.'
-    }
+      coin: "Class of Innovator — a learning platform built for FutureSkill.",
+      growth: "Growth Academy — a learning platform built for FutureSkill.",
+      unireg: "University registration system for Suranaree University of Technology.",
+      operational: "Operational management system for Suranaree University of Technology.",
+      internal: "Internal information service for Suranaree University of Technology.",
+    },
   },
 
-  // Hobbies
   hobbies: {
-    title: 'Life & Moments.',
-    subtitle: 'Glimpses of what I love outside of coding.',
+    title: "Life & moments",
+    subtitle: "What I love outside of code.",
     filters: {
-      all: 'All',
-      wedding: 'Wedding',
-      cycling: 'Cycling',
-      running: 'Running'
+      all: "All",
+      wedding: "Wedding",
+      cycling: "Cycling",
+      running: "Running",
     },
     images: {
-      weddingDay: 'Wedding Day',
-      moments: 'Moments',
-      celebration: 'Celebration',
-      smile: 'Smile',
-      family: 'Family',
-      love: 'Love',
-      morningRide: 'Morning Ride',
-      cyclingCrew: 'Cycling Crew',
-      onTheRoad: 'On the road',
-      nightRide: 'Night Ride',
-      marathon: 'Marathon',
-      track: 'Track',
-      runner: 'Runner',
-      finishLine: 'Finish Line'
-    }
+      weddingDay: "Wedding Day",
+      moments: "Moments",
+      celebration: "Celebration",
+      smile: "Smile",
+      family: "Family",
+      love: "Love",
+      morningRide: "Morning Ride",
+      cyclingCrew: "Cycling Crew",
+      onTheRoad: "On the Road",
+      nightRide: "Night Ride",
+      bangkok2026: "Bangkok 2026 — 21.1 km in 3:11:11",
+      korat2026: "Korat Marathon 2026 — 21.1 km finisher",
+      marathon: "Marathon",
+      track: "Track",
+      runner: "Runner",
+      finishLine: "Finish Line",
+    },
   },
 
-  // Contact
   contact: {
-    title: "Let's work together.",
-    rights: 'All rights reserved.'
-  }
+    label: "Contact",
+    title: "Let's build something great.",
+    subtitle: "Have a project in mind or a role to fill? My inbox is always open.",
+    copy: "Copy email",
+    copied: "Copied",
+    localTime: "Local time",
+    listening: "Listening to",
+    rights: "All rights reserved.",
+  },
 };

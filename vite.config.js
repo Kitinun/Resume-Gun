@@ -25,7 +25,7 @@ export default defineConfig({
   ],
   esbuild: {
     drop: ['debugger'],
-    pure: ['console.log'], // Remove console.logs, but keep console.info for Easter Eggs
+    pure: ['console.log'], // Strip console.log; keep the console.info greeting
   },
   build: {
     rollupOptions: {
@@ -33,7 +33,6 @@ export default defineConfig({
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],
           'framer-motion': ['framer-motion'],
-          'tsparticles': ['@tsparticles/engine', '@tsparticles/react', '@tsparticles/slim'],
           'lucide': ['lucide-react']
         },
       },

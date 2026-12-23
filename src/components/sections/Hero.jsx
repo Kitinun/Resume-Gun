@@ -1,195 +1,113 @@
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
-import { Github, Gitlab, Linkedin, Facebook, Code2, Sparkles } from "lucide-react";
-import { SiSpotify } from "react-icons/si";
-import { m as motion } from "framer-motion";
-import { Typewriter } from "react-simple-typewriter";
-import Marquee from "react-fast-marquee";
-import MagneticButton from "../ui/MagneticButton";
-import StaggeredText from "../ui/StaggeredText";
-import CodeSnippet from "../ui/CodeSnippet";
-import StatsCounter from "../ui/StatsCounter";
+import Reveal from "../ui/Reveal";
+import { socials } from "../../lib/socials";
+
+const CAREER_START = new Date(2021, 5, 1); // Jun 2021, first role
 
 const Hero = () => {
   const { t } = useLanguage();
-  const techStack = [
-    "ReactJS", "NextJS", "TailwindCSS", "Bootstrap", "WordPress", 
-    "Airtable", "n8n", "Make (Integromat)", "LineOA", "PHP", 
-    "MySQL", "MSSQL", "Docker", "CI/CD", "NodeJS", "Figma", 
-    "Git", "JavaScript", "TypeScript", "HTML", "GTM", "GGADS", 
-    "Budibase", "Zoho CRM", "Pipedrive"
+  const years = Math.floor((Date.now() - CAREER_START) / (365.25 * 24 * 3600 * 1000));
+
+  const stats = [
+    { value: `${years}+`, label: t.hero.stats.years },
+    { value: "10+", label: t.hero.stats.projects },
+    { value: "20+", label: t.hero.stats.tech },
+    { value: "SUT", label: t.hero.stats.current },
   ];
 
   return (
-    <div className="flex flex-col w-full">
-      <div className="mt-10 laptop:mt-20 flex flex-col-reverse laptop:flex-row items-center justify-between gap-10">
-        <motion.div 
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        className="mt-5 w-full laptop:w-3/5"
-      >
-        <div className="w-full p-1 text-2xl tablet:text-4xl laptop:text-4xl laptopl:text-6xl tablet:p-2 font-bold leading-tight">
-          <StaggeredText text={t.hero.greeting} />
-        </div>
-        <div className="w-full p-1 text-2xl tablet:text-4xl laptop:text-4xl laptopl:text-5xl font-bold tablet:p-2 leading-tight flex flex-wrap gap-2 items-baseline">
-          <StaggeredText text={t.hero.namePrefix} delay={0.2} /> 
-          <span className="inline-block pt-2 pb-1 bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 animate-gradient-x">{t.hero.name}</span>
-        </div>
-        <h1 className="w-full p-1 text-2xl tablet:text-4xl laptop:text-4xl laptopl:text-5xl font-bold tablet:p-2 leading-tight text-blue-600 dark:text-blue-400">
-          <Typewriter
-            words={[t.hero.role, "Frontend Specialist", "Backend Developer", "React Enthusiast"]}
-            loop={0}
-            cursor
-            cursorStyle="_"
-            typeSpeed={70}
-            deleteSpeed={50}
-            delaySpeed={1500}
-          />
-        </h1>
-        <h1 className="w-full p-1 text-2xl tablet:text-4xl laptop:text-4xl laptopl:text-5xl font-bold tablet:p-2 leading-tight">
-          {t.hero.location}
-        </h1>
-        <div className="mt-6 laptop:mt-10 flex flex-wrap gap-4 px-2">
-          {[
-            { name: "Github", href: "https://github.com/Kitinun", icon: Github },
-            { name: "GitLab", href: "https://gitlab.sut.ac.th/Kitinun.kh", icon: Gitlab },
-            { name: "LinkedIn", href: "https://www.linkedin.com/in/kitinun-khonson-661443239/", icon: Linkedin },
-            {
-              name: "Facebook",
-              href: "https://www.facebook.com/kitinun.khonson",
-              icon: Facebook
-            },
-          ].map((social) => {
-            const Icon = social.icon;
-            return (
-              <MagneticButton key={social.name}>
+    <section className="pb-24 pt-32 laptop:pb-32 laptop:pt-44">
+      <div className="grid items-end gap-14 laptop:grid-cols-12 laptop:gap-16">
+        <div className="laptop:col-span-7">
+          <Reveal>
+            <p className="flex items-center gap-2.5 font-mono text-xs text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-moss" aria-hidden="true" />
+              {t.hero.status}
+              <span className="text-line" aria-hidden="true">/</span>
+              {t.hero.location}
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.05}>
+            <h1 className="mt-8 text-5xl font-semibold leading-[1.02] tracking-[-0.045em] tablet:text-6xl laptop:text-7xl laptopl:text-[5.25rem]">
+              {t.hero.name}
+            </h1>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted laptop:text-xl">
+              {t.hero.tagline}
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.15} className="mt-10 flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => document.dispatchEvent(new Event("open-resume-modal"))}
+              className="inline-flex h-11 items-center rounded-full bg-fg px-6 text-sm font-medium text-canvas transition-opacity hover:opacity-85"
+            >
+              {t.hero.viewResume}
+            </button>
+            <a
+              href="#contact"
+              className="group inline-flex h-11 items-center gap-2 rounded-full border border-line px-6 text-sm font-medium transition-colors hover:border-fg/30"
+            >
+              {t.hero.contact}
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.75} />
+            </a>
+          </Reveal>
+
+          <Reveal delay={0.2} as="ul" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            {socials.map((s) => (
+              <li key={s.name}>
                 <a
-                  href={social.href}
+                  href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm tablet:text-base px-6 py-3 rounded-xl flex items-center gap-2 transition-all ease-out duration-200 bg-white shadow-md hover:shadow-lg dark:bg-zinc-800 dark:border-zinc-700 border hover:-translate-y-1"
+                  className="underline decoration-line underline-offset-4 transition-colors hover:text-fg hover:decoration-accent"
                 >
-                  <Icon className="w-5 h-5" />
-                  {social.name}
+                  {s.name}
                 </a>
-              </MagneticButton>
-            );
-          })}
+              </li>
+            ))}
+          </Reveal>
         </div>
 
-        {/* Floating Code Snippet for Programmer Aesthetics */}
-        <CodeSnippet />
-      </motion.div>
-
-      {/* Modern Trendy Profile Picture Container */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.8 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.1, type: "spring", stiffness: 100 }}
-        className="w-full laptop:w-2/5 flex justify-center laptop:justify-end mb-16 laptop:mb-0 mt-8 laptop:mt-0"
-      >
-        <div className="relative group w-64 h-[320px] tablet:w-72 tablet:h-[360px] laptop:w-80 laptop:h-[400px]">
-          
-          {/* Vibrant glowing background blob */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-gradient-to-tr from-blue-500 via-purple-500 to-pink-500 rounded-[3rem] opacity-30 group-hover:opacity-70 blur-2xl transition-all duration-700 animate-pulse"></div>
-
-          {/* Floating Badge 1 - Top Left */}
-          <motion.div 
-            animate={{ y: [-8, 8, -8], rotate: [-2, 2, -2] }} 
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -left-8 top-12 z-20 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl px-4 py-3 rounded-2xl shadow-xl border border-white/40 dark:border-zinc-700/50 flex items-center gap-3 hidden tablet:flex group-hover:-translate-x-2 transition-transform duration-500"
-          >
-            <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-lg text-blue-600 dark:text-blue-400">
-              <Code2 className="w-5 h-5" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">Role</span>
-              <span className="font-bold text-sm text-gray-800 dark:text-gray-200 leading-none">Developer</span>
-            </div>
-          </motion.div>
-
-          {/* Floating Badge 2 - Bottom Right */}
-          <motion.div 
-            animate={{ y: [8, -8, 8], rotate: [2, -2, 2] }} 
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute -right-6 bottom-16 z-20 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl px-4 py-3 rounded-2xl shadow-xl border border-white/40 dark:border-zinc-700/50 flex items-center gap-3 hidden tablet:flex group-hover:translate-x-2 transition-transform duration-500"
-          >
-            <div className="p-2 bg-pink-100 dark:bg-pink-900/50 rounded-lg text-pink-600 dark:text-pink-400">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">Vibe</span>
-              <span className="font-bold text-sm text-gray-800 dark:text-gray-200 leading-none">Creative</span>
-            </div>
-          </motion.div>
-
-          {/* Floating Badge 3 (3D Element) - Top Right */}
-          <motion.div 
-            animate={{ y: [12, -12, 12], x: [5, -5, 5], rotate: [10, -10, 10] }} 
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            className="absolute -right-12 top-24 z-30 bg-white/60 dark:bg-zinc-900/60 backdrop-blur-md p-3.5 rounded-full shadow-2xl border border-white/40 dark:border-zinc-700/50 hidden tablet:flex items-center justify-center group-hover:scale-125 transition-transform duration-500"
-          >
-            <img src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" className="w-8 h-8 drop-shadow-md" alt="Man U" />
-          </motion.div>
-
-          {/* Floating Badge 4 (3D Element) - Bottom Left */}
-          <motion.div 
-            animate={{ y: [-15, 15, -15], x: [-5, 5, -5], rotate: [-15, 15, -15] }} 
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-            className="absolute -left-10 bottom-36 z-30 bg-white/60 dark:bg-zinc-900/60 backdrop-blur-md p-4 rounded-full shadow-2xl border border-white/40 dark:border-zinc-700/50 hidden tablet:flex items-center justify-center group-hover:scale-125 transition-transform duration-500 text-[#1DB954]"
-          >
-            <SiSpotify className="w-8 h-8 drop-shadow-md" />
-          </motion.div>
-
-          {/* Main Card */}
-          <div className="relative w-full h-full rounded-[2.5rem] p-1.5 bg-gradient-to-br from-white/60 to-white/10 dark:from-white/20 dark:to-white/0 backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:-translate-y-3 group-hover:rotate-0 rotate-3 z-10">
-            <div className="w-full h-full rounded-[2.1rem] overflow-hidden bg-zinc-100 dark:bg-zinc-800 relative z-10 border border-white/50 dark:border-zinc-700/50 shadow-inner">
-              {/* Inner gradient overlay on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-purple-900/40 via-transparent to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none mix-blend-overlay"></div>
-              
+        <Reveal delay={0.1} className="laptop:col-span-5">
+          <figure className="mx-auto max-w-sm laptop:ml-auto laptop:mr-0">
+            <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-subtle">
               <img
-                src="/image/0Z9A1788.webp"
-                alt="Kitinun Khonson"
-                className="w-full h-full object-cover object-[80%_25%] scale-[1.1] group-hover:scale-105 transition-transform duration-700 ease-out"
+                src="/image/profile.webp"
+                alt={t.hero.name}
+                className="h-full w-full object-cover object-[56%_50%]"
                 fetchpriority="high"
                 loading="eager"
                 width="400"
-                height="400"
+                height="500"
               />
             </div>
-          </div>
-
-        </div>
-        </motion.div>
+            <figcaption className="mt-4 flex justify-between font-mono text-xs text-muted">
+              <span>{t.hero.nickname} — {t.hero.role}</span>
+              <span>{t.hero.location}</span>
+            </figcaption>
+          </figure>
+        </Reveal>
       </div>
 
-      {/* Tech Stack Marquee */}
-      <motion.div 
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: 0.15 }}
-        className="mt-20 w-full"
-      >
-        <div className="py-6 border-y border-gray-200 dark:border-zinc-800/80 bg-white/30 dark:bg-zinc-900/30 backdrop-blur-md">
-          <Marquee gradient={false} speed={40} autoFill={true}>
-            {techStack.map((tech, index) => (
-              <div key={index} className="mx-8 text-lg font-bold font-mono text-gray-500 dark:text-gray-400 flex items-center gap-2">
-                <span className="text-blue-600 dark:text-blue-400">const</span> 
-                {tech} 
-                <span className="text-pink-500">=</span> 
-                <span className="text-green-600 dark:text-green-400">true</span>;
-              </div>
-            ))}
-          </Marquee>
-        </div>
-      </motion.div>
-
-      {/* Stats Counter */}
-      <StatsCounter />
-    </div>
+      <Reveal delay={0.1} as="dl" className="mt-24 grid grid-cols-2 border-t border-line laptop:mt-32 laptop:grid-cols-4">
+        {stats.map((stat, i) => (
+          <div
+            key={stat.label}
+            className={`py-8 pr-6 ${i % 2 === 1 ? "pl-6 border-l border-line" : ""} ${
+              i > 1 ? "border-t border-line laptop:border-t-0" : ""
+            } ${i === 2 ? "laptop:border-l laptop:pl-6" : ""}`}
+          >
+            <dt className="text-sm text-muted">{stat.label}</dt>
+            <dd className="mt-2 text-3xl font-semibold tracking-tight laptop:text-4xl">{stat.value}</dd>
+          </div>
+        ))}
+      </Reveal>
+    </section>
   );
 };
 

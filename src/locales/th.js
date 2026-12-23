@@ -1,35 +1,46 @@
 export const th = {
-  // Navbar
   nav: {
     about: "เกี่ยวกับ",
     experiences: "ประสบการณ์",
     projects: "ผลงาน",
+    hobbies: "ไลฟ์สไตล์",
     resume: "เรซูเม่",
     contact: "ติดต่อ",
+    menu: "เมนู",
+    close: "ปิด",
   },
 
-  // Hero
   hero: {
-    greeting: "สวัสดีครับ 👋",
-    namePrefix: "ผม",
-    name: "กิตินันท์ คนสอน - กัน",
+    status: "พร้อมรับโอกาสใหม่",
+    location: "โคราช, ประเทศไทย",
+    name: "กิตินันท์ คนสอน",
+    nickname: "กัน",
     role: "Full Stack Developer",
-    location: "ทำงานอยู่ที่โคราช ประเทศไทย",
-    available: "พร้อมเริ่มงาน",
-    downloadResume: "ดาวน์โหลดเรซูเม่",
+    tagline:
+      "Full Stack Developer ที่สร้างเว็บโปรดักต์ที่เร็ว ประณีต และดูแลง่าย ตั้งแต่หน้าบ้านไปจนถึงโครงสร้างระบบหลังบ้าน",
+    viewResume: "ดูเรซูเม่",
+    contact: "ติดต่อผม",
+    downloadResume: "ดาวน์โหลด",
+    stats: {
+      years: "ปีในสายงานพัฒนาเว็บ",
+      projects: "โปรเจกต์ที่ใช้งานจริง",
+      tech: "เทคโนโลยีที่ใช้ประจำ",
+      current: "ปัจจุบันทำงานที่",
+    },
   },
 
-  // About
   about: {
-    title: "เกี่ยวกับผม.",
+    title: "เกี่ยวกับผม",
     description:
-      "สวัสดีครับ ผมเป็น Full Stack Developer ที่หลงใหลในการพัฒนาเว็บแอปพลิเคชันสมัยใหม่แบบครบวงจร ผมเริ่มต้นเส้นทางนี้เมื่อ 5 ปีที่แล้ว โดยเติบโตจากการสร้างสรรค์หน้าเว็บที่สวยงาม (Front-end) ไปสู่การวางโครงสร้างระบบหลังบ้าน (Backend) ที่แข็งแกร่ง ผมมีความเชี่ยวชาญใน React, Node.js และ TypeScript สมัยใหม่ รวมถึงเครื่องมืออย่าง Docker และ CI/CD โดยให้ความสำคัญกับการเขียนโค้ดที่สะอาดและดูแลรักษาง่ายครับ",
+      "ผมเป็น Full Stack Developer ที่ใส่ใจรายละเอียดเล็ก ๆ ที่ทำให้ซอฟต์แวร์ใช้งานได้อย่างลื่นไหล เริ่มต้นเส้นทางนี้เมื่อ 5 ปีที่แล้วจากงาน Front-end และเติบโตไปสู่การออกแบบระบบหลังบ้านที่อยู่เบื้องหลัง ปัจจุบันทำงานกับ React, Next.js, Node.js และ TypeScript เป็นหลัก ส่งงานขึ้นระบบด้วย Docker และ CI/CD โดยยึดมาตรฐานง่าย ๆ ข้อเดียว คือโค้ดที่สะอาด ดูแลง่าย และคนที่มารับช่วงต่อทำงานด้วยได้อย่างสบายใจ",
+    skills: "เครื่องมือที่ใช้",
   },
 
-  // Experience
   experience: {
-    title: "ประสบการณ์การทำงาน.",
-    educationTitle: "ประวัติการศึกษา.",
+    title: "ประสบการณ์การทำงาน",
+    educationTitle: "ประวัติการศึกษา",
+    total: "รวม",
+    present: "ปัจจุบัน",
     roles: {
       MIS_SUT: "Full Stack Developer",
       DHR_SUT: "Full Stack Developer",
@@ -40,8 +51,8 @@ export const th = {
       HighSchool: "ประถมศึกษา และมัธยมศึกษา",
     },
     companies: {
-      MIS_SUT: "สถานส่งเสริมและพัฒนาระบบสารสนเทศเพื่อการจัดการ (สพส.)",
-      DHR_SUT: "ส่วนทรัพยากรบุคคล (สบค.) - มทส.",
+      MIS_SUT: "สถานส่งเสริมและพัฒนาระบบสารสนเทศเพื่อการจัดการ (สพส.) มทส.",
+      DHR_SUT: "ส่วนทรัพยากรบุคคล (สบค.) มทส.",
       FutureSkill: "บริษัท ไลค์มี จำกัด (FutureSkill)",
       ApplicationDD: "ApplicationDD",
       MEMSG: "ME.MSG",
@@ -50,22 +61,21 @@ export const th = {
     },
   },
 
-  // Projects
   projects: {
-    title: "ผลงานที่ผ่านมา.",
+    title: "ผลงานที่ผ่านมา",
+    internal: "ระบบภายใน",
     descriptions: {
-      coin: "แพลตฟอร์ม Class of Innovator โดย FutureSkill",
-      growth: "แพลตฟอร์ม Growth Academy โดย FutureSkill",
+      coin: "Class of Innovator แพลตฟอร์มการเรียนรู้ของ FutureSkill",
+      growth: "Growth Academy แพลตฟอร์มการเรียนรู้ของ FutureSkill",
       unireg: "ระบบลงทะเบียนเรียน มหาวิทยาลัยเทคโนโลยีสุรนารี",
       operational: "ระบบบริหารจัดการปฏิบัติการ มหาวิทยาลัยเทคโนโลยีสุรนารี",
       internal: "ระบบให้บริการข้อมูลภายใน มหาวิทยาลัยเทคโนโลยีสุรนารี",
     },
   },
 
-  // Hobbies
   hobbies: {
-    title: "ชีวิตและช่วงเวลาสำคัญ.",
-    subtitle: "มุมมองสิ่งที่ผมรักนอกเหนือจากการเขียนโค้ด",
+    title: "ชีวิตและช่วงเวลาสำคัญ",
+    subtitle: "สิ่งที่ผมรักนอกเหนือจากการเขียนโค้ด",
     filters: {
       all: "ทั้งหมด",
       wedding: "งานแต่ง",
@@ -74,7 +84,7 @@ export const th = {
     },
     images: {
       weddingDay: "วันแต่งงาน",
-      moments: "ช่วงเวลาดีๆ",
+      moments: "ช่วงเวลาดี ๆ",
       celebration: "งานฉลอง",
       smile: "รอยยิ้ม",
       family: "ครอบครัว",
@@ -83,6 +93,8 @@ export const th = {
       cyclingCrew: "แก๊งจักรยาน",
       onTheRoad: "บนท้องถนน",
       nightRide: "ปั่นกลางคืน",
+      bangkok2026: "Bangkok 2026 — 21.1 กม. ในเวลา 3:11:11",
+      korat2026: "โคราชมาราธอน 2026 — เข้าเส้นชัย 21.1 กม.",
       marathon: "มาราธอน",
       track: "ลู่วิ่ง",
       runner: "นักวิ่ง",
@@ -90,9 +102,14 @@ export const th = {
     },
   },
 
-  // Contact
   contact: {
-    title: "มาร่วมงานกันเถอะ.",
-    rights: "สงวนลิขสิทธิ์.",
+    label: "ติดต่อ",
+    title: "มาสร้างสิ่งดี ๆ ด้วยกัน",
+    subtitle: "มีโปรเจกต์ในใจ หรือกำลังมองหาคนร่วมทีม? ทักมาคุยกันได้เสมอครับ",
+    copy: "คัดลอกอีเมล",
+    copied: "คัดลอกแล้ว",
+    localTime: "เวลาท้องถิ่น",
+    listening: "กำลังฟัง",
+    rights: "สงวนลิขสิทธิ์",
   },
 };
