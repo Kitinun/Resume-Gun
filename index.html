@@ -1,76 +1,59 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
+      // Pick the theme before first paint. Only toggle the class: colours live in CSS,
+      // so switching theme later (useTheme) restyles the page the same way.
       (function () {
-        var theme = localStorage.getItem("theme");
-        var prefersDark = !theme && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (theme === "dark" || prefersDark) {
-          document.documentElement.classList.add("dark");
-          document.documentElement.style.backgroundColor = "#09090b";
-          document.documentElement.style.colorScheme = "dark";
-        } else {
-          document.documentElement.style.backgroundColor = "#ffffff";
-          document.documentElement.style.colorScheme = "light";
+        var root = document.documentElement, theme = null, lang = null;
+        try { theme = localStorage.getItem("theme"); lang = localStorage.getItem("language"); } catch (e) {}
+        if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          root.classList.add("dark");
         }
+        // The prerendered page is English: keep it hidden for Thai readers until React swaps it.
+        if (lang === "th") { root.lang = "th"; root.classList.add("i18n-pending"); }
       })();
     </script>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preload" as="image" href="/image/0Z9A1788.webp" type="image/webp" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /* Paint the right background before the main stylesheet arrives. */
+      html { background: #f4f0e8; color-scheme: light; }
+      html.dark { background: #0e110e; color-scheme: dark; }
+      /* Fallback reveal after 4s in case JavaScript never runs. */
+      .i18n-pending #root { visibility: hidden; animation: i18n-reveal 0s 4s forwards; }
+      @keyframes i18n-reveal { to { visibility: visible; } }
+    </style>
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#3b82f6" />
-    <!-- Preload LCP image -->
-    <link
-      rel="preload"
-      as="image"
-      href="/image/0Z9A1788.webp"
-      type="image/webp"
-      fetchpriority="high"
-    />
-    
-    <!-- Boss-Tier: Typography Anti-Jank & DNS Prefetching -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://i.scdn.co" crossorigin /> <!-- Spotify Images -->
-    <link rel="dns-prefetch" href="https://open.spotify.com" />
-    
-    <title>Kitinun Khonson - Full Stack Developer</title>
+    <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e110e" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      imagesrcset="/image/profile-480.webp 480w, /image/profile-640.webp 640w, /image/profile-960.webp 960w"
+      imagesizes="(min-width: 1024px) 384px, (min-width: 432px) 384px, calc(100vw - 48px)" />
 
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="Kitinun Khonson - Full Stack Developer" />
-    <meta
-      name="description"
-      content="Portfolio of Kitinun Khonson, a passionate Full Stack Developer specializing in React, Node.js, Next.js, and modern web technologies."
-    />
+    <title>Kitinun Khonson — Full Stack Developer</title>
+    <meta name="description" content="Kitinun Khonson is a Full Stack Developer in Korat, Thailand, building fast, refined web products with React, Next.js, Node.js and TypeScript." />
+    <link rel="canonical" href="https://kitinun-me.vercel.app/" />
 
-    <!-- Open Graph / Facebook / LINE -->
+    <!-- Open Graph (Facebook, LINE, LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kitinun-me.vercel.app/" />
-    <meta property="og:title" content="Kitinun Khonson - Full Stack Developer" />
-    <meta
-      property="og:description"
-      content="Portfolio of Kitinun Khonson, a passionate Full Stack Developer specializing in React, Node.js, Next.js, and modern web technologies."
-    />
-    <!-- Image for social share (Resolution should ideally be 1200x630, using profile image for now) -->
-    <meta
-      property="og:image"
-      content="https://kitinun-me.vercel.app/image/0Z9A1788.webp"
-    />
+    <meta property="og:site_name" content="Kitinun Khonson" />
+    <meta property="og:title" content="Kitinun Khonson — Full Stack Developer" />
+    <meta property="og:description" content="Kitinun Khonson is a Full Stack Developer in Korat, Thailand, building fast, refined web products with React, Next.js, Node.js and TypeScript." />
+    <meta property="og:image" content="https://kitinun-me.vercel.app/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kitinun Khonson, Full Stack Developer" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://kitinun-me.vercel.app/" />
-    <meta property="twitter:title" content="Kitinun Khonson - Full Stack Developer" />
-    <meta
-      property="twitter:description"
-      content="Portfolio of Kitinun Khonson, a passionate Full Stack Developer specializing in React, Node.js, Next.js, and modern web technologies."
-    />
-    <meta
-      property="twitter:image"
-      content="https://kitinun-me.vercel.app/image/0Z9A1788.webp"
-    />
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kitinun Khonson — Full Stack Developer" />
+    <meta name="twitter:description" content="Kitinun Khonson is a Full Stack Developer in Korat, Thailand, building fast, refined web products with React, Next.js, Node.js and TypeScript." />
+    <meta name="twitter:image" content="https://kitinun-me.vercel.app/og.jpg" />
 
     <!-- JSON-LD Structured Data for SEO -->
     <script type="application/ld+json">
@@ -79,7 +62,7 @@
         "@type": "Person",
         "name": "Kitinun Khonson",
         "url": "https://kitinun-me.vercel.app/",
-        "image": "https://kitinun-me.vercel.app/image/0Z9A1788.webp",
+        "image": "https://kitinun-me.vercel.app/image/profile-960.webp",
         "jobTitle": "Full Stack Developer",
         "worksFor": {
           "@type": "Organization",
@@ -96,24 +79,9 @@
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
-    <script>
-      // Set body bg immediately to prevent FOUC
-      (function() {
-        var t = localStorage.getItem("theme");
-        var d = t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        document.body.style.backgroundColor = d ? "#09090b" : "#ffffff";
-        document.body.style.margin = "0";
-      })();
-    </script>
-    <div id="root" style="background-color:inherit"></div>
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <script>
       if ('serviceWorker' in navigator) {

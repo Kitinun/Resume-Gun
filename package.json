@@ -5,25 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx && node prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "images": "node optimize-images.mjs"
   },
   "dependencies": {
-    "@tsparticles/engine": "^3.9.1",
-    "@tsparticles/react": "^3.0.0",
-    "@tsparticles/slim": "^3.9.1",
-    "canvas-confetti": "^1.9.4",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/ibm-plex-sans-thai": "^5.3.1",
     "cmdk": "^1.1.1",
     "framer-motion": "^12.42.2",
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-fast-marquee": "^1.6.5",
-    "react-github-calendar": "^5.0.6",
-    "react-icons": "^5.7.0",
-    "react-parallax-tilt": "^1.7.333",
-    "react-simple-typewriter": "^5.0.1",
     "sharp": "^0.35.3"
   },
   "devDependencies": {

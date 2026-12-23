@@ -1,142 +1,95 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Command } from "cmdk";
-import { User, Briefcase, Code, Mail, Sun, Moon, Languages, Download } from "lucide-react";
+import { ArrowRight, Briefcase, Code, FileText, Image, Languages, Mail, Moon, Sun, User } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 
-const CommandPalette = ({ isDark, toggleTheme }) => {
+const itemClass =
+  "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted aria-selected:bg-subtle aria-selected:text-fg";
+const groupClass =
+  "px-2 py-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-2 [&_[cmdk-group-heading]]:pt-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:text-muted";
+
+export const CommandPalette = ({ isDark, toggleTheme }) => {
   const [open, setOpen] = useState(false);
   const { language, toggleLanguage, t } = useLanguage();
+  const en = language === "en";
 
-  // Toggle the menu when ⌘K is pressed
   useEffect(() => {
-    const down = (e) => {
+    const onKey = (e) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setOpen((open) => !open);
+        setOpen((v) => !v);
       }
     };
-
-    document.addEventListener("keydown", down);
-    return () => document.removeEventListener("keydown", down);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  const runCommand = (command) => {
+  const run = (fn) => () => {
     setOpen(false);
-    command();
+    fn();
   };
+  const goTo = (id) => run(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
 
-  const scrollTo = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const viewResume = () => {
-    document.dispatchEvent(new Event("open-resume-modal"));
-  };
+  const sections = [
+    { id: "about", label: t.nav.about, icon: User, keywords: "about me เกี่ยวกับ" },
+    { id: "experiences", label: t.nav.experiences, icon: Briefcase, keywords: "experience work ประสบการณ์" },
+    { id: "projects", label: t.nav.projects, icon: Code, keywords: "projects work portfolio ผลงาน" },
+    { id: "hobbies", label: t.nav.hobbies, icon: Image, keywords: "life hobbies photos ไลฟ์สไตล์ รูป" },
+    { id: "contact", label: t.nav.contact, icon: Mail, keywords: "contact email ติดต่อ" },
+  ];
 
   return (
-    <Command.Dialog 
-      open={open} 
-      onOpenChange={setOpen} 
-      label="Global Command Menu"
-      className="fixed inset-0 z-[999999] flex items-start justify-center pt-[15vh] bg-black/40 dark:bg-black/60 backdrop-blur-sm"
+    <Command.Dialog
+      open={open}
+      onOpenChange={setOpen}
+      label="Command menu"
+      overlayClassName="fixed inset-0 z-[150] bg-black/40 backdrop-blur-sm"
+      contentClassName="fixed left-1/2 top-[18vh] z-[151] w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2"
     >
-      <div 
-        className="w-full max-w-[640px] bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl overflow-hidden border border-gray-200 dark:border-zinc-800 animate-zoom-in"
-      >
-        <Command.Input 
+      <div className="overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl">
+        <Command.Input
           autoFocus
-          placeholder={language === 'en' ? "Type a command or search..." : "พิมพ์คำสั่งหรือค้นหา..."} 
-          className="w-full border-none p-5 text-lg bg-transparent text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:ring-0 font-sans"
+          placeholder={en ? "Type a command or search…" : "พิมพ์คำสั่งหรือค้นหา…"}
+          className="w-full border-b border-line bg-transparent px-5 py-4 text-base text-fg placeholder:text-muted focus:outline-none"
         />
-        
-        <div className="h-[1px] w-full bg-gray-100 dark:bg-zinc-800" />
-        
-        <Command.List className="max-h-[400px] overflow-y-auto p-2 scrollbar-hide">
-          <Command.Empty className="py-14 text-center text-gray-500 font-medium">
-            {language === 'en' ? "No results found." : "ไม่พบคำสั่งที่ต้องการ"}
+        <Command.List className="max-h-[360px] overflow-y-auto">
+          <Command.Empty className="py-12 text-center text-sm text-muted">
+            {en ? "No results." : "ไม่พบคำสั่ง"}
           </Command.Empty>
 
-          <Command.Group heading={t.nav?.navigation || "Navigation"} className="px-2 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-            <Command.Item 
-              value="about me เกี่ยวกับ ประวัติ"
-              onSelect={() => runCommand(() => scrollTo('about'))}
-              className="flex items-center gap-3 px-4 py-3 mt-1 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-100 dark:hover:bg-zinc-800 aria-selected:bg-gray-100 dark:aria-selected:bg-zinc-800 transition-colors"
-            >
-              <User className="w-4 h-4" /> 
-              {t.nav?.about || "About Me"}
-            </Command.Item>
-            
-            <Command.Item 
-              value="experience work ประสบการณ์ ทำงาน"
-              onSelect={() => runCommand(() => scrollTo('experiences'))}
-              className="flex items-center gap-3 px-4 py-3 mt-1 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-100 dark:hover:bg-zinc-800 aria-selected:bg-gray-100 dark:aria-selected:bg-zinc-800 transition-colors"
-            >
-              <Briefcase className="w-4 h-4" /> 
-              {t.nav?.experiences || "Experience"}
-            </Command.Item>
-            
-            <Command.Item 
-              value="projects portfolio ผลงาน โปรเจกต์"
-              onSelect={() => runCommand(() => scrollTo('projects'))}
-              className="flex items-center gap-3 px-4 py-3 mt-1 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-100 dark:hover:bg-zinc-800 aria-selected:bg-gray-100 dark:aria-selected:bg-zinc-800 transition-colors"
-            >
-              <Code className="w-4 h-4" /> 
-              {t.nav?.projects || "Projects"}
-            </Command.Item>
-            
-            <Command.Item 
-              value="contact ติดต่อ"
-              onSelect={() => runCommand(() => scrollTo('contact'))}
-              className="flex items-center gap-3 px-4 py-3 mt-1 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-100 dark:hover:bg-zinc-800 aria-selected:bg-gray-100 dark:aria-selected:bg-zinc-800 transition-colors"
-            >
-              <Mail className="w-4 h-4" /> 
-              {t.nav?.contact || "Contact"}
-            </Command.Item>
+          <Command.Group heading={en ? "Navigate" : "ไปยัง"} className={groupClass}>
+            {sections.map(({ id, label, icon: Icon, keywords }) => (
+              <Command.Item key={id} value={`${label} ${keywords}`} onSelect={goTo(id)} className={itemClass}>
+                <Icon className="h-4 w-4" strokeWidth={1.75} />
+                {label}
+                <ArrowRight className="ml-auto h-3.5 w-3.5 opacity-40" />
+              </Command.Item>
+            ))}
           </Command.Group>
 
-          <Command.Group heading={language === 'en' ? "Actions" : "คำสั่งเพิ่มเติม"} className="px-2 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-            <Command.Item 
-              value="theme dark mode light mode เปลี่ยนธีม สี มืด สว่าง"
-              onSelect={() => runCommand(toggleTheme)}
-              className="flex items-center gap-3 px-4 py-3 mt-1 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-100 dark:hover:bg-zinc-800 aria-selected:bg-gray-100 dark:aria-selected:bg-zinc-800 transition-colors"
+          <Command.Group heading={en ? "Actions" : "คำสั่ง"} className={groupClass}>
+            <Command.Item
+              value="resume cv download เรซูเม่"
+              onSelect={run(() => document.dispatchEvent(new Event("open-resume-modal")))}
+              className={itemClass}
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              {language === 'en' ? "Toggle Theme" : "เปลี่ยนธีม (Light/Dark)"}
+              <FileText className="h-4 w-4" strokeWidth={1.75} />
+              {en ? "View resume" : "ดูเรซูเม่"}
             </Command.Item>
-
-            <Command.Item 
-              value="language thai english ภาษา เปลี่ยนภาษา ไทย อังกฤษ"
-              onSelect={() => runCommand(toggleLanguage)}
-              className="flex items-center gap-3 px-4 py-3 mt-1 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-100 dark:hover:bg-zinc-800 aria-selected:bg-gray-100 dark:aria-selected:bg-zinc-800 transition-colors"
-            >
-              <Languages className="w-4 h-4" />
-              {language === 'en' ? "Switch to Thai Language" : "เปลี่ยนเป็นภาษาอังกฤษ"}
+            <Command.Item value="theme dark light ธีม มืด สว่าง" onSelect={run(toggleTheme)} className={itemClass}>
+              {isDark ? <Sun className="h-4 w-4" strokeWidth={1.75} /> : <Moon className="h-4 w-4" strokeWidth={1.75} />}
+              {en ? (isDark ? "Switch to light theme" : "Switch to dark theme") : isDark ? "เปลี่ยนเป็นธีมสว่าง" : "เปลี่ยนเป็นธีมมืด"}
             </Command.Item>
-
-            <Command.Item 
-              value="resume download view โหลด ดู เรซูเม่ cv"
-              onSelect={() => runCommand(viewResume)}
-              className="flex items-center gap-3 px-4 py-3 mt-1 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-100 dark:hover:bg-zinc-800 aria-selected:bg-gray-100 dark:aria-selected:bg-zinc-800 transition-colors"
-            >
-              <Download className="w-4 h-4" />
-              {language === 'en' ? "Preview Resume" : "ดูเรซูเม่"}
+            <Command.Item value="language thai english ภาษา ไทย อังกฤษ" onSelect={run(toggleLanguage)} className={itemClass}>
+              <Languages className="h-4 w-4" strokeWidth={1.75} />
+              {en ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English"}
             </Command.Item>
           </Command.Group>
         </Command.List>
 
-        <div className="p-4 bg-gray-50 dark:bg-zinc-950/50 border-t border-gray-200 dark:border-zinc-800 flex items-center justify-between text-xs text-gray-500">
-          <div className="flex items-center gap-1">
-            <kbd className="bg-gray-200 dark:bg-zinc-800 px-2 py-1 rounded-md font-sans">↑</kbd>
-            <kbd className="bg-gray-200 dark:bg-zinc-800 px-2 py-1 rounded-md font-sans">↓</kbd>
-            <span className="ml-2">to navigate</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <kbd className="bg-gray-200 dark:bg-zinc-800 px-2 py-1 rounded-md font-sans">Enter</kbd>
-            <span className="ml-2">to select</span>
-          </div>
+        <div className="flex items-center justify-between border-t border-line px-5 py-3 font-mono text-[11px] text-muted">
+          <span>↑↓ {en ? "navigate" : "เลื่อน"}</span>
+          <span>↵ {en ? "select" : "เลือก"} · esc {en ? "close" : "ปิด"}</span>
         </div>
       </div>
     </Command.Dialog>
