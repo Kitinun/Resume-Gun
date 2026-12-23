@@ -1,19 +1,23 @@
 import { useEffect, useState } from "react";
-import { readPref, writePref } from "../lib/storage";
+import { writePref } from "../lib/storage";
 
+/**
+ * The theme class on <html> is the source of truth: index.html sets it before
+ * first paint. State starts as light to match the prerendered HTML, then syncs.
+ */
 const useTheme = () => {
-  const [isDark, setIsDark] = useState(() => {
-    const stored = readPref("theme");
-    if (stored) return stored === "dark";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-    writePref("theme", isDark ? "dark" : "light");
-  }, [isDark]);
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
 
-  const toggleTheme = () => setIsDark((prev) => !prev);
+  const toggleTheme = () => {
+    const next = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", next);
+    writePref("theme", next ? "dark" : "light");
+    setIsDark(next);
+  };
 
   return { isDark, toggleTheme };
 };

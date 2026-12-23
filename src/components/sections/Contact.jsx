@@ -4,20 +4,29 @@ import { useLanguage } from "../../contexts/LanguageContext";
 import Reveal from "../ui/Reveal";
 import { EMAIL, socials } from "../../lib/socials";
 import NowPlaying from "../ui/NowPlaying";
+import useClientDate from "../../hooks/useClientDate";
 
 const timeFormat = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" });
 
-const LocalTime = () => {
-  const [now, setNow] = useState(() => new Date());
+// Rendered only after mount: a time baked into the prerendered HTML would be wrong.
+const LocalTime = ({ label }) => {
+  const [now, setNow] = useState(null);
   useEffect(() => {
+    setNow(new Date());
     const id = setInterval(() => setNow(new Date()), 30_000);
     return () => clearInterval(id);
   }, []);
-  return <time dateTime={now.toISOString()}>{timeFormat.format(now)} GMT+7</time>;
+  if (!now) return null;
+  return (
+    <span>
+      {label} <time dateTime={now.toISOString()}>{timeFormat.format(now)} GMT+7</time>
+    </span>
+  );
 };
 
 const Contact = () => {
   const { t } = useLanguage();
+  const year = useClientDate().getFullYear();
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -75,11 +84,9 @@ const Contact = () => {
       </Reveal>
 
       <div className="flex flex-col gap-3 py-10 font-mono text-xs text-muted tablet:flex-row tablet:items-center tablet:justify-between">
-        <span>© {new Date().getFullYear()} Kitinun Khonson. {t.contact.rights}</span>
+        <span>© {year} Kitinun Khonson. {t.contact.rights}</span>
         <NowPlaying label={t.contact.listening} />
-        <span>
-          {t.contact.localTime} <LocalTime />
-        </span>
+        <LocalTime label={t.contact.localTime} />
       </div>
     </footer>
   );

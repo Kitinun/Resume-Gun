@@ -1,13 +1,12 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@fontsource/ibm-plex-sans-thai/thai-400.css";
 import "@fontsource/ibm-plex-sans-thai/thai-500.css";
 import "@fontsource/ibm-plex-sans-thai/thai-600.css";
 import "./index.css";
-import App from "./App.jsx";
+import Root from "./Root.jsx";
 
 console.info(
   "%cKitinun Khonson%c\nFull Stack Developer — looking under the hood? Say hi: https://github.com/Kitinun",
@@ -15,12 +14,13 @@ console.info(
   "font: 12px/1.6 ui-monospace, monospace; color: #8f8f8f;"
 );
 
-createRoot(document.getElementById("root")).render(
+const container = document.getElementById("root");
+const app = (
   <StrictMode>
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
-        <App />
-      </MotionConfig>
-    </LazyMotion>
+    <Root />
   </StrictMode>
 );
+
+// Production HTML is prerendered (prerender.mjs): hydrate it. The dev server serves an empty root.
+if (container.firstElementChild) hydrateRoot(container, app);
+else createRoot(container).render(app);

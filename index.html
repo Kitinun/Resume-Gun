@@ -7,17 +7,22 @@
       // Pick the theme before first paint. Only toggle the class: colours live in CSS,
       // so switching theme later (useTheme) restyles the page the same way.
       (function () {
-        var theme = null;
-        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        var root = document.documentElement, theme = null, lang = null;
+        try { theme = localStorage.getItem("theme"); lang = localStorage.getItem("language"); } catch (e) {}
         if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) {
-          document.documentElement.classList.add("dark");
+          root.classList.add("dark");
         }
+        // The prerendered page is English: keep it hidden for Thai readers until React swaps it.
+        if (lang === "th") { root.lang = "th"; root.classList.add("i18n-pending"); }
       })();
     </script>
     <style>
       /* Paint the right background before the main stylesheet arrives. */
       html { background: #f4f0e8; color-scheme: light; }
       html.dark { background: #0e110e; color-scheme: dark; }
+      /* Fallback reveal after 4s in case JavaScript never runs. */
+      .i18n-pending #root { visibility: hidden; animation: i18n-reveal 0s 4s forwards; }
+      @keyframes i18n-reveal { to { visibility: visible; } }
     </style>
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />

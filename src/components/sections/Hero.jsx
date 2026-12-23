@@ -1,13 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
-import Reveal from "../ui/Reveal";
+import useClientDate from "../../hooks/useClientDate";
 import { socials } from "../../lib/socials";
 
 const CAREER_START = new Date(2021, 5, 1); // Jun 2021, first role
 
 const Hero = () => {
   const { t } = useLanguage();
-  const years = Math.floor((Date.now() - CAREER_START) / (365.25 * 24 * 3600 * 1000));
+  const now = useClientDate();
+  const years = Math.floor((now - CAREER_START) / (365.25 * 24 * 3600 * 1000));
 
   const stats = [
     { value: `${years}+`, label: t.hero.stats.years },
@@ -20,28 +21,22 @@ const Hero = () => {
     <section className="pb-24 pt-32 laptop:pb-32 laptop:pt-44">
       <div className="grid items-end gap-14 laptop:grid-cols-12 laptop:gap-16">
         <div className="laptop:col-span-7">
-          <Reveal>
-            <p className="flex items-center gap-2.5 font-mono text-xs text-muted">
+          <p className="animate-rise flex items-center gap-2.5 font-mono text-xs text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-moss" aria-hidden="true" />
               {t.hero.status}
               <span className="text-line" aria-hidden="true">/</span>
               {t.hero.location}
-            </p>
-          </Reveal>
+          </p>
 
-          <Reveal delay={0.05}>
-            <h1 className="mt-8 text-5xl font-semibold leading-[1.02] tracking-[-0.045em] tablet:text-6xl laptop:text-7xl laptopl:text-[5.25rem]">
+          <h1 className="animate-rise [animation-delay:50ms] mt-8 text-5xl font-semibold leading-[1.02] tracking-[-0.045em] tablet:text-6xl laptop:text-7xl laptopl:text-[5.25rem]">
               {t.hero.name}
-            </h1>
-          </Reveal>
+          </h1>
 
-          <Reveal delay={0.1}>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted laptop:text-xl">
+          <p className="animate-rise [animation-delay:100ms] mt-8 max-w-xl text-lg leading-relaxed text-muted laptop:text-xl">
               {t.hero.tagline}
-            </p>
-          </Reveal>
+          </p>
 
-          <Reveal delay={0.15} className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="animate-rise [animation-delay:150ms] mt-10 flex flex-wrap items-center gap-3">
             <button
               onClick={() => document.dispatchEvent(new Event("open-resume-modal"))}
               className="inline-flex h-11 items-center rounded-full bg-fg px-6 text-sm font-medium text-canvas transition-opacity hover:opacity-85"
@@ -55,9 +50,9 @@ const Hero = () => {
               {t.hero.contact}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.75} />
             </a>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.2} as="ul" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+          <ul className="animate-rise [animation-delay:200ms] mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
             {socials.map((s) => (
               <li key={s.name}>
                 <a
@@ -70,10 +65,10 @@ const Hero = () => {
                 </a>
               </li>
             ))}
-          </Reveal>
+          </ul>
         </div>
 
-        {/* Not wrapped in Reveal: the portrait is the LCP element and must paint immediately. */}
+        {/* No entrance animation: the portrait is the LCP element and must paint immediately. */}
         <div className="laptop:col-span-5">
           <figure className="mx-auto max-w-sm laptop:ml-auto laptop:mr-0">
             <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-subtle">
@@ -98,7 +93,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <Reveal delay={0.1} as="dl" className="mt-24 grid grid-cols-2 border-t border-line laptop:mt-32 laptop:grid-cols-4">
+      <dl className="animate-rise [animation-delay:250ms] mt-24 grid grid-cols-2 border-t border-line laptop:mt-32 laptop:grid-cols-4">
         {stats.map((stat, i) => (
           <div
             key={stat.label}
@@ -110,7 +105,7 @@ const Hero = () => {
             <dd className="mt-2 text-3xl font-semibold tracking-tight laptop:text-4xl">{stat.value}</dd>
           </div>
         ))}
-      </Reveal>
+      </dl>
     </section>
   );
 };
