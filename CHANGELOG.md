@@ -1,3 +1,21 @@
+# [1.1.0](https://github.com/Kitinun/Resume-Gun/compare/v1.0.0...v1.1.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* dark mode toggle, blank page without storage, and perf/a11y audit ([a9358fe](https://github.com/Kitinun/Resume-Gun/commit/a9358fe13619156ed7628e85d7381073cd4a569c)), closes [#contact](https://github.com/Kitinun/Resume-Gun/issues/contact)
+
+
+### Features
+
+* add NMC HR Information System and iFit SUT to projects ([df722a2](https://github.com/Kitinun/Resume-Gun/commit/df722a273fcd4bec9c3f67cd41dc1846b4b74f98))
+* redesign portfolio with a minimal, warm film-toned look ([a7c1828](https://github.com/Kitinun/Resume-Gun/commit/a7c1828242d8f7b62805fbdef2252573cf5ee977))
+
+
+### Performance Improvements
+
+* prerender the page at build time and inline critical CSS ([7c5f14c](https://github.com/Kitinun/Resume-Gun/commit/7c5f14c409a5c1c33dcadc7f775bf62698d3c496))
+
 # 1.0.0 (2026-07-16)
 
 
