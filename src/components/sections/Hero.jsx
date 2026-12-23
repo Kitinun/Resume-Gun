@@ -73,17 +73,21 @@ const Hero = () => {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="laptop:col-span-5">
+        {/* Not wrapped in Reveal: the portrait is the LCP element and must paint immediately. */}
+        <div className="laptop:col-span-5">
           <figure className="mx-auto max-w-sm laptop:ml-auto laptop:mr-0">
             <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-subtle">
               <img
-                src="/image/profile.webp"
+                src="/image/profile-960.webp"
+                srcSet="/image/profile-480.webp 480w, /image/profile-640.webp 640w, /image/profile-960.webp 960w"
+                sizes="(min-width: 1024px) 384px, (min-width: 432px) 384px, calc(100vw - 48px)"
                 alt={t.hero.name}
                 className="h-full w-full object-cover object-[56%_50%]"
                 fetchpriority="high"
                 loading="eager"
-                width="400"
-                height="500"
+                decoding="async"
+                width="960"
+                height="960"
               />
             </div>
             <figcaption className="mt-4 flex justify-between font-mono text-xs text-muted">
@@ -91,7 +95,7 @@ const Hero = () => {
               <span>{t.hero.location}</span>
             </figcaption>
           </figure>
-        </Reveal>
+        </div>
       </div>
 
       <Reveal delay={0.1} as="dl" className="mt-24 grid grid-cols-2 border-t border-line laptop:mt-32 laptop:grid-cols-4">

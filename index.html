@@ -1,28 +1,32 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
+      // Pick the theme before first paint. Only toggle the class: colours live in CSS,
+      // so switching theme later (useTheme) restyles the page the same way.
       (function () {
-        var theme = localStorage.getItem("theme");
-        var prefersDark = !theme && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (theme === "dark" || prefersDark) {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.classList.add("dark");
-          document.documentElement.style.backgroundColor = "#0e110e";
-          document.documentElement.style.colorScheme = "dark";
-        } else {
-          document.documentElement.style.backgroundColor = "#f4f0e8";
-          document.documentElement.style.colorScheme = "light";
         }
       })();
     </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /* Paint the right background before the main stylesheet arrives. */
+      html { background: #f4f0e8; color-scheme: light; }
+      html.dark { background: #0e110e; color-scheme: dark; }
+    </style>
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e110e" media="(prefers-color-scheme: dark)" />
-    <link rel="preload" as="image" href="/image/profile.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      imagesrcset="/image/profile-480.webp 480w, /image/profile-640.webp 640w, /image/profile-960.webp 960w"
+      imagesizes="(min-width: 1024px) 384px, (min-width: 432px) 384px, calc(100vw - 48px)" />
 
     <title>Kitinun Khonson — Full Stack Developer</title>
     <meta name="description" content="Kitinun Khonson is a Full Stack Developer in Korat, Thailand, building fast, refined web products with React, Next.js, Node.js and TypeScript." />
@@ -53,7 +57,7 @@
         "@type": "Person",
         "name": "Kitinun Khonson",
         "url": "https://kitinun-me.vercel.app/",
-        "image": "https://kitinun-me.vercel.app/image/profile.webp",
+        "image": "https://kitinun-me.vercel.app/image/profile-960.webp",
         "jobTitle": "Full Stack Developer",
         "worksFor": {
           "@type": "Organization",
@@ -72,16 +76,7 @@
 
   </head>
   <body>
-    <script>
-      // Set body bg immediately to prevent FOUC
-      (function() {
-        var t = localStorage.getItem("theme");
-        var d = t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        document.body.style.backgroundColor = d ? "#0e110e" : "#f4f0e8";
-        document.body.style.margin = "0";
-      })();
-    </script>
-    <div id="root" style="background-color:inherit"></div>
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <script>
       if ('serviceWorker' in navigator) {

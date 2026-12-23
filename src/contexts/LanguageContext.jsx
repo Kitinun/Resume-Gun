@@ -1,17 +1,18 @@
 import { createContext, useState, useContext, useEffect } from 'react';
 import { en } from '../locales/en';
 import { th } from '../locales/th';
+import { readPref, writePref } from '../lib/storage';
 
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState(() => {
-    const saved = localStorage.getItem('language');
-    return saved ? saved : 'en';
+    const saved = readPref('language');
+    return saved === 'th' ? 'th' : 'en';
   });
 
   useEffect(() => {
-    localStorage.setItem('language', language);
+    writePref('language', language);
     document.documentElement.lang = language;
   }, [language]);
 

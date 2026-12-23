@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kitinun-portfolio-v1';
+const CACHE_NAME = 'kitinun-portfolio-v2';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -21,15 +21,23 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (!event.request.url.startsWith('http')) return;
+  const { request } = event;
+  // Same-origin GETs only: the Cache API rejects other methods, and live data
+  // (the Spotify API) or cross-origin responses shouldn't be served stale.
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(request)
       .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        // Partial (206 range) or error responses can't or shouldn't be cached.
+        if (response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+        }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(request))
   );
 });

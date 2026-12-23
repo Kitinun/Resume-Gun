@@ -36,6 +36,21 @@ const Navbar = ({ isDark, toggleTheme }) => {
     return () => document.removeEventListener("open-resume-modal", open);
   }, []);
 
+  // Mobile menu: Esc closes it, and the page behind it doesn't scroll.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    const onResize = () => window.matchMedia("(min-width: 1024px)").matches && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   useEffect(() => {
     if (!resumeOpen) return;
     const onKey = (e) => e.key === "Escape" && setResumeOpen(false);
@@ -62,7 +77,7 @@ const Navbar = ({ isDark, toggleTheme }) => {
         }`}
       >
         <nav className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-6">
-          <a href="#" className="text-sm font-semibold tracking-tight" aria-label="Back to top">
+          <a href="#" className="text-sm font-semibold tracking-tight">
             Kitinun Khonson
           </a>
 
@@ -82,7 +97,11 @@ const Navbar = ({ isDark, toggleTheme }) => {
             <button onClick={openCommandPalette} className={`${iconButton} hidden gap-1 font-mono tablet:inline-flex`} title="Command menu">
               <kbd className="font-mono">⌘K</kbd>
             </button>
-            <button onClick={toggleLanguage} aria-label="Toggle language" className={`${iconButton} font-mono`}>
+            <button
+              onClick={toggleLanguage}
+              aria-label={language === "en" ? "TH – เปลี่ยนเป็นภาษาไทย" : "EN – Switch to English"}
+              className={`${iconButton} font-mono`}
+            >
               {language === "en" ? "TH" : "EN"}
             </button>
             <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
@@ -154,6 +173,7 @@ const Navbar = ({ isDark, toggleTheme }) => {
                   {t.hero.downloadResume}
                 </a>
                 <button
+                  autoFocus
                   onClick={() => setResumeOpen(false)}
                   aria-label={t.nav.close}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-fg"

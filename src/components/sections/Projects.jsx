@@ -23,7 +23,17 @@ const ProjectCard = ({ project, featured, internalLabel }) => {
         <img
           src={project.image}
           alt=""
-          className={`${project.wide ? "h-auto w-[38%]" : "h-[38%] w-auto"} rounded-xl object-contain opacity-80 grayscale transition-all duration-700 ease-out-expo group-hover:scale-[1.04] group-hover:opacity-100 group-hover:grayscale-0`}
+          width={project.wide ? 640 : 480}
+          height={project.wide ? 283 : 480}
+          // Fixed sizes: a % height can't resolve inside an aspect-ratio box, so the logo
+          // would render at its intrinsic size and stretch the card when it loads.
+          className={`${
+            project.wide
+              ? "h-auto w-40 tablet:w-48"
+              : featured
+              ? "h-32 w-32 laptop:h-40 laptop:w-40"
+              : "h-24 w-24 tablet:h-28 tablet:w-28"
+          } rounded-xl object-contain opacity-80 grayscale transition-all duration-700 ease-out-expo group-hover:scale-[1.04] group-hover:opacity-100 group-hover:grayscale-0`}
           loading="lazy"
           decoding="async"
         />

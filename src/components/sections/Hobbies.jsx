@@ -92,13 +92,14 @@ const Hobbies = () => {
             <button
               onClick={() => setOpenIndex(i)}
               className="group relative block aspect-[4/5] w-full overflow-hidden rounded-xl bg-subtle"
-              aria-label={img.title}
             >
               <img
                 src={optimized(img.src, 960)}
                 srcSet={srcSet(img.src)}
                 sizes="(min-width: 1120px) 357px, (min-width: 1024px) 31vw, 47vw"
-                alt={img.title}
+                alt=""
+                width="960"
+                height="1200"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
                 loading="lazy"
                 decoding="async"
@@ -142,6 +143,7 @@ const Hobbies = () => {
               </button>
             </div>
             <button
+              autoFocus
               onClick={() => setOpenIndex(null)}
               aria-label="Close"
               className="absolute right-5 top-5 rounded-full p-2 text-white/60 transition-colors hover:text-white"

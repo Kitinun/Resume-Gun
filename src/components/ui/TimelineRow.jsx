@@ -11,7 +11,7 @@ const TimelineRow = ({ period, duration, title, org, location, image, tags }) =>
     <div className="flex gap-5">
       {image && (
         <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-line bg-white p-1.5">
-          <img src={image} alt="" className="h-full w-full object-contain" loading="lazy" decoding="async" />
+          <img src={image} alt="" width="32" height="32" className="h-full w-full object-contain" loading="lazy" decoding="async" />
         </div>
       )}
       <div className="min-w-0 flex-1">
