@@ -1,60 +1,105 @@
-# Kitinun Khonson - Interactive Personal Portfolio 🚀
+# Kitinun Khonson — Portfolio
 
-Welcome to the repository of my personal portfolio and interactive resume! This project is designed to be highly aesthetic, interactive, and functional, showcasing my skills as a developer and my professional journey.
+My personal portfolio and resume. Full Stack Developer at Suranaree University of Technology, based in Nakhon Ratchasima, Thailand.
 
-## ✨ Features
+**Live:** [kitinun-me.vercel.app](https://kitinun-me.vercel.app/)
 
-- **Modern UI/UX**: Designed with a sleek, glassmorphic aesthetic featuring an "Aurora Borealis" mesh gradient background and noise texture.
-- **Interactive Animations**: Powered by `framer-motion` and `react-parallax-tilt` for smooth page transitions, staggered text reveals, magnetic navigation pills, and 3D tilting project cards.
-- **Bilingual Support**: Full support for both English (EN) and Thai (TH) seamlessly managed via Context API.
-- **Dark & Light Mode**: A beautifully implemented dark mode that adjusts gradients and UI elements dynamically.
-- **Command Palette**: Press `Cmd+K` (or `Ctrl+K`) to open a global command palette (built with `cmdk`) to navigate the site instantly.
-- **Integrated Resume**: View and download my professional CV directly through an interactive modal.
-- **Fun Micro-interactions**: Features like a confetti blast when copying the contact email, custom cursors, and an interactive "macOS terminal" About section.
+![Kitinun Khonson — Full Stack Developer](public/og.jpg)
 
-## 🛠️ Tech Stack
+## About the site
 
-- **Framework**: React 18 (via Vite)
-- **Styling**: Tailwind CSS + Custom CSS Keyframes
-- **Animations**: Framer Motion
-- **Icons**: Lucide React & React Icons
-- **Effects**: 
-  - `canvas-confetti` (Email interaction)
-  - `react-parallax-tilt` (3D Card Glare)
-  - `tsparticles` (Particle background effects)
-- **Command Menu**: `cmdk`
+A quiet, editorial design with warm film tones taken from the portrait photo: cream paper in light mode, deep moss in dark mode, and one rust accent. It has no particles, glow effects or 3D tilt. The type, spacing and speed carry the design.
 
-## 🚀 Getting Started
+| Lighthouse | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Mobile | 98 | 100 | 100 | 100 |
+| Desktop | 100 | 100 | 100 | 100 |
 
-To run this project locally, follow these steps:
+## Features
 
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd Resume-Gun
-   ```
+- **Prerendered HTML.** The page is rendered to static HTML at build time with critical CSS inlined, then hydrated on the client. Text and the portrait appear before any JavaScript runs.
+- **English and Thai.** You can switch languages instantly, and the choice is saved. Thai visitors never see a flash of English on first load.
+- **Light and dark themes.** The site follows the OS theme until you pick one, and never flashes the wrong theme on load.
+- **Command palette.** Press `⌘K` / `Ctrl+K` to jump to any section, switch language or theme, or open the resume.
+- **Resume viewer.** View the CV in a modal or download it.
+- **Selected work.** Projects I've built, linked to the live sites where they are public.
+- **Life gallery.** Photos from running, cycling and weddings, with filters and a keyboard-friendly lightbox.
+- **Now playing.** Shows the song currently playing on Spotify, via a serverless function.
+- **Accessible.** Skip link, focus management in dialogs, Esc to close, and support for reduced motion.
+- **Fast images.** Responsive WebP at 480/960/1600 px with `srcset`. Fonts are self-hosted, and an offline cache is provided by a small service worker.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## Tech stack
 
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+| | |
+|---|---|
+| Framework | React 18, Vite 6 |
+| Styling | Tailwind CSS 3 with CSS-variable color tokens |
+| Motion | Framer Motion (`LazyMotion`, respects reduced motion) |
+| Type | Geist, Geist Mono, IBM Plex Sans Thai (self-hosted via Fontsource) |
+| UI | cmdk, Lucide icons |
+| Images | sharp |
+| Hosting | Vercel (static site + `api/now-playing.js` serverless function) |
+| Releases | semantic-release on push to `main` |
 
-4. **View in browser**
-   Open `http://localhost:5174/` (or the port specified by Vite) in your browser.
+## Getting started
 
-## 📂 Project Structure
+Requires Node.js 20 or later.
 
-- `src/components/sections/`: Contains the main sections of the website (Hero, About, Experience, Projects, Hobbies, Contact).
-- `src/components/ui/`: Reusable UI components (Navbar, CustomCursor, HackerText, etc.).
-- `src/components/widgets/`: Specific interactive widgets (CommandPalette, SpotifyWidget, etc.).
-- `src/contexts/`: React Contexts for global state management (LanguageContext).
-- `src/index.css`: Global styles, custom scrollbars, and complex keyframe animations for the background gradients.
+```bash
+git clone https://github.com/Kitinun/Resume-Gun.git
+cd Resume-Gun
+npm install
+npm run dev
+```
 
-## 📝 License
+### Scripts
 
-This project is created for personal portfolio purposes. Feel free to use it as inspiration!
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Build the client and the SSR bundle, then prerender `dist/index.html` with inlined CSS and gzip/brotli copies |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run images` | Generate responsive WebP variants into `public/image/opt/` |
+
+### Now playing (optional)
+
+The Spotify widget calls `/api/now-playing`, which needs these environment variables in Vercel. Without them, the widget simply stays hidden.
+
+```
+SPOTIFY_CLIENT_ID=
+SPOTIFY_CLIENT_SECRET=
+SPOTIFY_REFRESH_TOKEN=
+```
+
+`get-spotify-token.mjs` helps you get a refresh token once.
+
+## Project structure
+
+```
+api/now-playing.js        Spotify serverless function
+prerender.mjs             Injects the server-rendered HTML and inlines CSS after build
+optimize-images.mjs       Builds the responsive WebP variants
+public/                   Images, icons, OG image, manifest, service worker, sitemap
+src/
+  main.jsx                Client entry: hydrates the prerendered page
+  entry-server.jsx        Server entry used at build time
+  Root.jsx, App.jsx       Providers and page layout
+  components/sections/    Hero, About, Experience, Education, Projects, Hobbies, Contact
+  components/ui/          Navbar, CommandPalette, ThemeToggle, Section, TimelineRow, NowPlaying
+  contexts/               LanguageContext
+  hooks/                  useTheme, useClientDate
+  lib/                    Durations, image helpers, socials, safe storage
+  locales/                en.js, th.js
+```
+
+### Updating content
+
+- Text in both languages lives in `src/locales/en.js` and `src/locales/th.js`.
+- Projects are listed in `src/components/sections/Projects.jsx`, and their images go in `public/image/project/`.
+- For gallery photos, add the file under `public/image/hobby/` or `public/image/wedding/`, run `npm run images`, then add it to `Hobbies.jsx`.
+- To update the resume, replace `public/image/resume/Kitinun Khonson.pdf`.
+
+## License
+
+The code is free to use as inspiration. The photos, resume and personal content belong to me and may not be reused.
